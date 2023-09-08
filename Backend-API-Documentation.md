@@ -171,7 +171,7 @@ Returns all the projects.
             "ownerName" : "John",
             "category": 3,
             "endDate": "2023-09-20",
-            "location": self.location
+            "location": "New York"
         }
       ]
     }
