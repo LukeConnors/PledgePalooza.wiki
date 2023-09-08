@@ -161,7 +161,7 @@ Returns all the projects.
 
     ```json
     {
-      "Spots": [
+      "project": [
        {
             'id': 1,
             'name': "Magical Place",
@@ -177,14 +177,14 @@ Returns all the projects.
     }
     ```
 
-### Get all Spots owned by the Current User
+### Get all Projects owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the projects owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: '/spots/current'
+  * URL: '/projects/my-projects'
   * Body: none
 
 * Successful Response
@@ -195,23 +195,17 @@ Returns all the spots owned (created) by the current user.
 
     ```json
     {
-      "Spots": [
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
+      "my_projects": [
+              {
+            'id': 1,
+            'name': "Magical Place",
+            'description': "A magical place where you can play a game",
+            "bannerImg": "S3bucketurl.com",
+            "ownerId": 2,
+            "ownerName" : "John",
+            "category": 3,
+            "endDate": "2023-09-20",
+            "location": "New York"
         }
       ]
     }
