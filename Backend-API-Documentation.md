@@ -235,9 +235,9 @@ Returns all the projects owned (created) by the current user.
     }
     ```
 
-### Get details of a Spot from an id
+### Get details of a Project from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a project specified by its id.
 
 * Require Authentication: false
 * Request
@@ -290,40 +290,85 @@ Creates and returns a new project.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
-    }
-    ```
-
+       ```json
+     "my_projects": [
+              {
+            'id': 1,
+            'name': "Magical Place",
+            'description': "A magical place where you can play a game",
+            "bannerImg": "S3bucketurl.com",
+            "ownerId": 2,
+            "ownerName" : "John",
+            "category": 3,
+            "endDate": "2023-09-20",
+            "location": "New York"
+        }
+      ]    ```
 
 * Successful Response
-  * Status Code: 201
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
-        {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+     "my_projects": [
+              {
+            'id': 1,
+            'name': "Magical Place",
+            'description': "A magical place where you can play a game",
+            "bannerImg": "S3bucketurl.com",
+            "ownerId": 2,
+            "ownerName" : "John",
+            "category": 3,
+            "endDate": "2023-09-20",
+            "location": "New York"
+        }
+      ]    ```
+
+
+
+* Error Response: All errors
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "errors": validation_errors_to_error_messages(form.errors)
+    }
+    ```
+
+### Add an Image to a Project based on the Project's id
+
+Create and return a new image for a project description specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Spot must belong to the current user
+* Request
+  * Method: POST
+  * URL: '/projects/:projectId/des-images'
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
     }
     ```
 
@@ -339,61 +384,15 @@ Creates and returns a new project.
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
+### Edit a Project
 
-Create and return a new image for a spot specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: POST
-  * URL: '/spots/:spotId/images'
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found"
-    }
-    ```
-
-### Edit a Spot
-
-Updates and returns an existing spot.
+Updates and returns an existing project.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: project must belong to the current user
 * Request
   * Method: PUT
-  * URL: '/spots/:spotId'
+  * URL: '/projects/:projectId'
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -420,66 +419,44 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
-    }
-    ```
+      "id": 1,    ```json
+     "my_projects": [
+              {
+            'id': 1,
+            'name': "Magical Place",
+            'description': "A magical place where you can play a game",
+            "bannerImg": "S3bucketurl.com",
+            "ownerId": 2,
+            "ownerName" : "John",
+            "category": 3,
+            "endDate": "2023-09-20",
+            "location": "New York"
+        }
+      ]    ```
 
-* Error Response: Body validation error
-  * Status Code: 400
+
+
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
-      }
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
+### Delete a Project
 
-    ```json
-    {
-      "message": "Spot couldn't be found"
-    }
-    ```
-
-### Delete a Spot
-
-Deletes an existing spot.
+Deletes an existing project.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Project must belong to the current user
 * Request
   * Method: DELETE
-  * URL: '/spots/:spotId'
+  * URL: '/projects/:projectId'
   * Body: none
 
 * Successful Response
@@ -494,28 +471,26 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Spot couldn't be found"
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
-## REVIEWS
+### Get all Rewards by Project id
 
-### Get all Reviews of the Current User
-
-Returns all the reviews written by the current user.
+Returns all the rewards written for the project.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: '/reviews/current'
+  * URL: '/projects/projectId/rewards'
   * Body: none
 
 * Successful Response
@@ -526,107 +501,43 @@ Returns all the reviews written by the current user.
 
     ```json
     {
-      "Reviews": [
+      "rewards": [
         {
           "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
+          "projectId": 1,
+          "name": "Signed Copy of Groovy Board Game",
+          "description": "This is an awesome game!",
+          "price": 50,
+          "est_delivery": "2023-09-23",
+          "quantity": 200
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
         }
       ]
     }
     ```
 
-### Get all Reviews by a Spot's id
-
-Returns all the reviews that belong to a spot specified by id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: '/spots/:spotId/reviews'
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
-        }
-      ]
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found"
-    }
-    ```
+### Create a Reward for a Project based on the Project's id
 
-### Create a Review for a Spot based on the Spot's id
-
-Create and return a new review for a spot specified by id.
+Create and return a new reward for a project specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: '/spots/:spotId/reviews'
+  * URL: '/projects/:projectId/rewards'
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -646,57 +557,38 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "rewards": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Signed Copy of Groovy Board Game",
+          "description": "This is an awesome game!",
+          "price": 50,
+          "est_delivery": "2023-09-23",
+          "quantity": 200
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+        }
+      ]
     }
     ```
 
-* Error Response: Body validation errors
-  * Status Code: 400
+
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
-      "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
-      }
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found"
-    }
-    ```
 
-* Error response: Review from the current user already exists for the Spot
-  * Status Code: 500
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "User already has a review for this spot"
-    }
-    ```
-
-### Add an Image to a Review based on the Review's id
+### Add an Image to a Reward based on the Reward's id
 
 Create and return a new image for a review specified by id.
 
@@ -704,7 +596,7 @@ Create and return a new image for a review specified by id.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: POST
-  * URL: '/reviews/:reviewId/images'
+  * URL: '/rewards/:rewardId/image'
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -724,44 +616,35 @@ Create and return a new image for a review specified by id.
     ```json
     {
       "id": 1,
+      "imageable_id": 2,
+      "imageable_type": "reward"
       "url": "image url"
     }
     ```
 
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Review couldn't be found"
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
-* Error response: Cannot add any more images because there is a maximum of 10
-  images per resource
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached"
-    }
-    ```
 
-### Edit a Review
+### Edit a Reward
 
-Update and return an existing review.
+Update and return an existing reward.
 
 * Require Authentication: true
-* Require proper authorization: Review must belong to the current user
+* Require proper authorization: Reward must belong to the current user
 * Request
   * Method: PUT
-  * URL: '/reviews/:reviewId'
+  * URL: '/projects/:projectId/rewards/:reviewId'
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -773,49 +656,34 @@ Update and return an existing review.
     }
     ```
 
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
+```json
     {
-      "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "rewards": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Signed Copy of Groovy Board Game",
+          "description": "This is an awesome game!",
+          "price": 50,
+          "est_delivery": "2023-09-23",
+          "quantity": 200
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+        }
+      ]
     }
     ```
 
-* Error Response: Body validation errors
-  * Status Code: 400
+
+* Error Response: All errors
+  * Status Code: 401
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
-      "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found"
+      "errors": validation_errors_to_error_messages(form.errors)
     }
     ```
 
