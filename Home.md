@@ -4,4 +4,4 @@ Welcome to the PledgePalooza wiki!
 
 [Backend API Documentation](https://github.com/LukeConnors/PledgePalooza/wiki/Backend-API-Documentation)
 
-[Front End Routes](https://github.com/LukeConnors/PledgePalooza/wiki/Backend-API-Documentation)
+[Front End Routes](https://github.com/LukeConnors/PledgePalooza/wiki/Front-End-Routes)
