@@ -1,7 +1,7 @@
 # Landing/Home page
 * As a site visitor or authenticated user, I want to see a list of Projects with Images, titles, and descriptions.
 
-#View Project Details
+# View Project Details
 *As a site visitor or authenticated user, I want to see a minimum of 1 image (banner image) on the project details page with:
 *The location
 *The title
