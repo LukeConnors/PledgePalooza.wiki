@@ -660,7 +660,7 @@ Update and return an existing reward.
   * Headers:
     * Content-Type: application/json
   * Body:
- ```json
+    ```json
     {
       "rewards": [
         {
@@ -676,7 +676,7 @@ Update and return an existing reward.
         }
       ]
     }
-
+    ```
 
 * Error Response: All errors
   * Status Code: 401
