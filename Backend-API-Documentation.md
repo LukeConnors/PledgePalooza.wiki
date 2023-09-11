@@ -676,7 +676,6 @@ Update and return an existing reward.
         }
       ]
     }
-    ```
 
 
 * Error Response: All errors
