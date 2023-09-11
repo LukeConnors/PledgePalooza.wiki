@@ -655,8 +655,12 @@ Update and return an existing reward.
       "stars": 5,
     }
     ```
-
-```json
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+ ```json
     {
       "rewards": [
         {
